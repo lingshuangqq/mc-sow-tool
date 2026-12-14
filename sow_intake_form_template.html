@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SOW 信息收集表单</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased p-4 sm:p-6">
+  <div class="max-w-3xl mx-auto space-y-5">
+    <header class="pb-3 border-b border-[var(--border)] flex flex-wrap items-center justify-between gap-2">
+      <div>
+        <h1 class="text-lg font-semibold text-[var(--foreground)]">Master Concept SOW 信息收集表</h1>
+        <p class="text-xs text-[var(--muted-foreground)] mt-0.5">填写后点击底部「生成并复制 SOW 需求摘要」，直接粘贴到对话中发送即可启动撰写。</p>
+      </div>
+      <span id="skillBadge" class="text-xs font-mono px-2.5 py-1 rounded bg-[var(--card)] border border-[var(--card-border)] text-[var(--foreground)]">
+        Skill: gcp-psf-sow-specialist
+      </span>
+    </header>
+
+    <form id="sowForm" class="space-y-4">
+      <!-- 1. SOW 类型 -->
+      <section class="p-4 rounded-lg bg-[var(--card)] border border-[var(--card-border)] space-y-3">
+        <h2 class="text-sm font-semibold text-[var(--foreground)]">1. SOW 类型选择</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <label class="block space-y-1">
+            <span class="text-xs text-[var(--muted-foreground)]">云平台 / 地图产品线 *</span>
+            <select id="platform" class="w-full px-3 py-2 text-sm rounded bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]">
+              <option value="GCP">GCP (Google Cloud Platform)</option>
+              <option value="GMP">GMP (Google Maps Platform)</option>
+            </select>
+          </label>
+          <label class="block space-y-1">
+            <span class="text-xs text-[var(--muted-foreground)]">项目阶段 / 模版类型 *</span>
+            <select id="phaseType" class="w-full px-3 py-2 text-sm rounded bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]">
+              <option value="PSF">PSF (签约后生产交付 / 迁移 / Go-Live)</option>
+              <option value="DAF">DAF (售前评估 / 可行性分析 / POC)</option>
+              <option value="GENERAL">通用标准 SOW</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <!-- 2. 客户信息 -->
+      <section class="p-4 rounded-lg bg-[var(--card)] border border-[var(--card-border)] space-y-3">
+        <h2 class="text-sm font-semibold text-[var(--foreground)]">2. 客户信息</h2>
+        <div class="space-y-1">
+          <label class="block space-y-1">
+            <span class="text-xs text-[var(--muted-foreground)]">客户名称（仅需填写名称，官网/项目名称/方案内容将由 AI 自动检索分析后供您确认） *</span>
+            <input id="clientName" type="text" placeholder="例如：Agentlive / 喵吉托" class="w-full px-3 py-2 text-sm rounded bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] placeholder-[var(--placeholder)]" required />
+          </label>
+        </div>
+      </section>
+
+      <!-- 3. 预算、时间与账单 -->
+      <section class="p-4 rounded-lg bg-[var(--card)] border border-[var(--card-border)] space-y-3">
+        <h2 class="text-sm font-semibold text-[var(--foreground)]">3. 预算、排期与账单</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <label class="block space-y-1">
+            <span class="text-xs text-[var(--muted-foreground)]">项目预算 (USD) *</span>
+            <input id="budget" type="text" placeholder="例如：$20,000" class="w-full px-3 py-2 text-sm rounded bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] placeholder-[var(--placeholder)]" required />
+          </label>
+          <label class="block space-y-1">
+            <span class="text-xs text-[var(--muted-foreground)]">Google PSF 资助情况</span>
+            <select id="psfFunding" class="w-full px-3 py-2 text-sm rounded bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]">
+              <option value="全额 PSF 资助（客户净成本 $0）">全额 PSF 资助（客户净成本 $0）</option>
+              <option value="部分 PSF 资助">部分 PSF 资助</option>
+              <option value="无 PSF（客户全额自付）">无 PSF（客户全额自付）</option>
+            </select>
+          </label>
+          <label class="block space-y-1">
+            <span class="text-xs text-[var(--muted-foreground)]">账单 CSV 文件名（可选）</span>
+            <input id="billingFile" type="text" placeholder="例如：Agent - GCP - MCCN..." class="w-full px-3 py-2 text-sm rounded bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] placeholder-[var(--placeholder)]" />
+          </label>
+          <label class="block space-y-1">
+            <span class="text-xs text-[var(--muted-foreground)]">预计开始日期</span>
+            <input id="startDate" type="date" class="w-full px-3 py-2 text-sm rounded bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]" />
+          </label>
+          <label class="block space-y-1">
+            <span class="text-xs text-[var(--muted-foreground)]">预计周期 (Weeks)</span>
+            <input id="duration" type="text" value="5 Weeks" placeholder="例如：5 Weeks / 8 Weeks" class="w-full px-3 py-2 text-sm rounded bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] placeholder-[var(--placeholder)]" />
+          </label>
+          <label class="block space-y-1">
+            <span class="text-xs text-[var(--muted-foreground)]">项目 Lead</span>
+            <input id="lead" type="text" value="Amy Lu" class="w-full px-3 py-2 text-sm rounded bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]" />
+          </label>
+        </div>
+      </section>
+
+      <!-- 4. 签字人与交付位置 -->
+      <section class="p-4 rounded-lg bg-[var(--card)] border border-[var(--card-border)] space-y-3">
+        <h2 class="text-sm font-semibold text-[var(--foreground)]">4. 客户签字人（可选）与 Google Drive 交付目录</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <label class="block space-y-1">
+            <span class="text-xs text-[var(--muted-foreground)]">客户签字人姓名（可选）</span>
+            <input id="signName" type="text" placeholder="留空则后续补充" class="w-full px-3 py-2 text-sm rounded bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] placeholder-[var(--placeholder)]" />
+          </label>
+          <label class="block space-y-1">
+            <span class="text-xs text-[var(--muted-foreground)]">客户签字人职位（可选）</span>
+            <input id="signTitle" type="text" placeholder="如 Founder & CEO" class="w-full px-3 py-2 text-sm rounded bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] placeholder-[var(--placeholder)]" />
+          </label>
+          <label class="block space-y-1">
+            <span class="text-xs text-[var(--muted-foreground)]">Target Drive 文件夹 ID</span>
+            <input id="folderId" type="text" value="1nH--7yMm6B52cDLNPbgYN2MsPNurw7NM" class="w-full px-3 py-2 text-sm font-mono rounded bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]" />
+          </label>
+        </div>
+      </section>
+
+      <!-- 操作区 -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+        <button type="button" id="copyBtn" class="px-4 py-2.5 rounded-md text-sm font-medium bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition cursor-pointer">
+          生成并复制 SOW 需求摘要
+        </button>
+        <span id="statusMsg" class="text-xs text-[var(--success)] hidden">已复制到剪贴板！请直接粘贴回复给我即可开始撰写。</span>
+      </div>
+
+      <!-- 预览框 -->
+      <div id="previewBox" class="hidden p-3 rounded bg-[var(--card)] border border-[var(--border)] space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs text-[var(--muted-foreground)]">已生成以下摘要（点击右侧按钮复制）：</span>
+          <button type="button" id="previewCopyBtn" title="复制摘要" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded text-xs font-medium bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] hover:opacity-80 transition cursor-pointer">
+            <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span id="previewCopyLabel">复制</span>
+          </button>
+        </div>
+        <pre id="previewText" class="text-xs font-mono whitespace-pre-wrap select-all text-[var(--foreground)]"></pre>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    const platformEl = document.getElementById('platform');
+    const phaseEl = document.getElementById('phaseType');
+    const badgeEl = document.getElementById('skillBadge');
+
+    function updateSkillBadge() {
+      const p = platformEl.value.toLowerCase();
+      const t = phaseEl.value.toLowerCase();
+      const skill = t === 'general' ? `${p}-sow-specialist` : `${p}-${t}-sow-specialist`;
+      badgeEl.textContent = `Skill: ${skill}`;
+    }
+    platformEl.addEventListener('change', updateSkillBadge);
+    phaseEl.addEventListener('change', updateSkillBadge);
+
+    async function copyToClipboard(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch (e) {}
+      }
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      let ok = false;
+      try {
+        ok = document.execCommand('copy');
+      } catch (e) {}
+      document.body.removeChild(ta);
+      return ok;
+    }
+
+    document.getElementById('previewCopyBtn').addEventListener('click', async () => {
+      const text = document.getElementById('previewText').textContent;
+      const ok = await copyToClipboard(text);
+      const label = document.getElementById('previewCopyLabel');
+      label.textContent = ok ? '已复制 ✓' : '请按 Cmd+C';
+      setTimeout(() => { label.textContent = '复制'; }, 2500);
+    });
+
+    document.getElementById('copyBtn').addEventListener('click', async () => {
+      const val = (id) => document.getElementById(id).value.trim() || '（未填写）';
+      const skill = badgeEl.textContent.replace('Skill: ', '');
+      const summary = [
+        `请使用 ${skill} 撰写新的 SOW，参数如下（请先搜索客户情报并分析账单，拟定项目名称与方案内容供我确认）：`,
+        `- **SOW 类型**: ${platformEl.value} ${phaseEl.value}`,
+        `- **客户名称**: ${val('clientName')}`,
+        `- **项目预算**: ${val('budget')}（${psfFunding.value}）`,
+        `- **账单 CSV**: ${val('billingFile')}`,
+        `- **开始日期与周期**: ${val('startDate')}，${val('duration')}`,
+        `- **Lead**: ${val('lead')}`,
+        `- **客户签字人**: ${val('signName')} / ${val('signTitle')}`,
+        `- **目标 Google Drive 文件夹 ID**: ${val('folderId')}`
+      ].join('\n');
+
+      document.getElementById('previewText').textContent = summary;
+      document.getElementById('previewBox').classList.remove('hidden');
+
+      const ok = await copyToClipboard(summary);
+      if (ok) {
+        const msg = document.getElementById('statusMsg');
+        msg.classList.remove('hidden');
+        setTimeout(() => msg.classList.add('hidden'), 4000);
+      }
+    });
+  </script>
+</body>
+</html>
