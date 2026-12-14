@@ -1,0 +1,7 @@
+.DS_Store
+billing/*.csv
+generated-diagrams/*.png
+generated-diagrams/*.jpg
+SOW_*.md
+!SOW_Template_2026_CN.md
+!SOW_Template_2026_EN.md
