@@ -414,44 +414,6 @@ def make_replace_section_edits(
     return edits
 
 
-def upload_temp_image_to_drive(image_path: Path) -> tuple[str, str]:
-    """Upload a local PNG image to Drive and return (file_id, web_content_link)."""
-    meta = {"name": f"_tmp_sow_arch_{image_path.name}"}
-    res = subprocess.run(
-        [
-            "gws",
-            "drive",
-            "files",
-            "create",
-            "--json",
-            json.dumps(meta),
-            "--upload",
-            str(image_path),
-            "--params",
-            '{"fields": "id,webContentLink"}',
-        ],
-        capture_output=True,
-        text=True,
-    )
-    if res.returncode != 0:
-        raise RuntimeError(f"Failed to upload image {image_path}: {res.stderr}")
-    info = json.loads(res.stdout)
-    file_id = info["id"]
-
-    # Make temporarily readable so Google Docs API insertInlineImage can fetch it
-    run_gws(
-        [
-            "drive",
-            "permissions",
-            "create",
-            "--params",
-            json.dumps({"fileId": file_id}),
-        ],
-        stdin_json={"role": "reader", "type": "anyone"},
-    )
-    return file_id, f"https://drive.google.com/uc?export=download&id={file_id}"
-
-
 def main() -> None:
     parser = argparse.ArgumentParser(description="Fill an English SOW Markdown into the official Google Doc template.")
     parser.add_argument("markdown_file", help="Path to the English SOW .md file")
@@ -612,8 +574,7 @@ def main() -> None:
     if idx_2_2:
         all_edits.extend(make_replace_section_edits(body, idx_2_2 + 1, tables[1][0], secs["2.2"]["paragraphs"]))
 
-    # 2.3 intro paragraph & optional architecture diagram
-    temp_drive_file_id: str | None = None
+    # 2.3 intro paragraph & architecture diagram placeholder (keep local to avoid Drive public-sharing alerts)
     if idx_2_3:
         # Find the image paragraph between idx_2_3 and tables[2][0]
         img_para_idx = None
@@ -627,26 +588,15 @@ def main() -> None:
         img_rel = secs["2.3"]["image"]
         if img_rel and img_para_idx:
             img_abs = (md_path.parent / img_rel).resolve()
-            if img_abs.exists():
-                temp_drive_file_id, img_url = upload_temp_image_to_drive(img_abs)
-                p_el = body[img_para_idx]
-                for r in p_el["paragraph"]["elements"]:
-                    if "inlineObjectElement" in r:
-                        rsi, rei = r["startIndex"], r["endIndex"]
-                        all_edits.append((rsi, {"deleteContentRange": {"range": {"startIndex": rsi, "endIndex": rei}}}))
-                        all_edits.append(
-                            (
-                                rsi,
-                                {
-                                    "insertInlineImage": {
-                                        "location": {"index": rsi},
-                                        "uri": img_url,
-                                        "objectSize": {"width": {"magnitude": 460, "unit": "PT"}},
-                                    }
-                                },
-                            )
-                        )
-                        break
+            placeholder = f"[Insert Architecture Diagram Here — Local file: {img_abs}]"
+            p_el = body[img_para_idx]
+            for r in p_el["paragraph"]["elements"]:
+                if "inlineObjectElement" in r:
+                    rsi, rei = r["startIndex"], r["endIndex"]
+                    all_edits.append((rsi, {"deleteContentRange": {"range": {"startIndex": rsi, "endIndex": rei}}}))
+                    all_edits.append((rsi, {"insertText": {"location": {"index": rsi}, "text": placeholder}}))
+                    print(f"INFO: Skipped public Drive image upload to avoid Workspace sharing alerts. Please drag local diagram into Section 2.3: {img_abs}")
+                    break
 
     if idx_2_4 and idx_act:
         c_plan = secs["2.4"]["paragraphs"] + secs["2.4"]["bullets"]
@@ -719,13 +669,6 @@ def main() -> None:
         run_gws(
             ["docs", "documents", "batchUpdate", "--params", json.dumps({"documentId": doc_id})],
             stdin_json={"requests": batch_requests},
-        )
-
-    # Clean up temporary Drive image if uploaded
-    if temp_drive_file_id:
-        subprocess.run(
-            ["gws", "drive", "files", "delete", "--params", json.dumps({"fileId": temp_drive_file_id})],
-            capture_output=True,
         )
 
     print(f"SUCCESS: https://docs.google.com/document/d/{doc_id}/edit")

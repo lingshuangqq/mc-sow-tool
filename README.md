@@ -48,4 +48,4 @@ gws auth login --scopes https://www.googleapis.com/auth/drive,https://www.google
 2. 将客户的账单 CSV（如有）放入 `./billing/` 目录。
 3. 在对话框直接输入：**“我要写一份 SOW”**。
 4. AI 会自动弹出交互式表单，选择 SOW 类型并填写客户名称、预算、排期、Lead 与目标 Drive 文件夹 ID 后，点击**「生成并复制 SOW 需求摘要」**（或预览框右上角复制图标）粘贴发送。
-5. 确认 AI 拟定的项目名称与方案方向后，等待生成双语 `.md` 与最终带完整官方格式的英文 Google Doc。
+5. 确认 AI 拟定的项目名称与方案方向后，等待生成双语 `.md` 与最终带完整官方格式的英文 Google Doc（第 2.3 节架构图会保留本地图片路径占位符以避免 Drive 公开分享告警，按提示将本地 PNG 拖入文档即可）。
