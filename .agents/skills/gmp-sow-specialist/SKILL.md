@@ -53,7 +53,7 @@ description: Master Concept (思想科技) 资深 GMP 解决方案工程师，�
 6.  **文档交付 (双文档模式):**
     - **输入:** 用户提供的 Google Drive 文件夹 ID。
     - **行动:** 获得确认后，在该文件夹下**分别交付两个独立文档**：
-        1.  **英文版（带官方模版格式）:** 使用工作区脚本 `sync_sow_to_gdoc.py`（通过 `gws` 复制官方模版 `1qp5KyZs1RYWZwt1I6-EuAmrnqOTU1Ked2uQBkoDrNBw` 并自动填入正文、动态表格及架构图）：
+        1.  **英文版（带官方模版格式）:** 使用工作区脚本 `sync_sow_to_gdoc.py`（通过 `gws` 复制官方模版 `1qp5KyZs1RYWZwt1I6-EuAmrnqOTU1Ked2uQBkoDrNBw` 并自动填入正文、动态表格及第 2.3 节架构图本地路径占位符）：
             `python3 sync_sow_to_gdoc.py SOW_<ClientName>_EN.md --folder-id <Folder_ID> --title "SOW - <Project Name>"`
         2.  **中文版:** 读取本地中文 Markdown 文件，使用 `create_google_doc_from_markdown` 创建 `[CN] SOW - <Project Name>`。
 

@@ -49,7 +49,7 @@ description: Master Concept (思想科技) GMP 售前解决方案工程师，专
 6.  **文档交付:**
     - **输入:** 用户提供的 Google Drive 文件夹 ID。
     - **行动:** 获得用户确认后，在指定 Google Drive 文件夹下交付：
-        1.  **英文版（带官方模版格式）:** 使用工作区脚本 `sync_sow_to_gdoc.py`（通过 `gws` 复制官方模版 `1qp5KyZs1RYWZwt1I6-EuAmrnqOTU1Ked2uQBkoDrNBw` 并自动填入正文、动态表格及架构图）：
+        1.  **英文版（带官方模版格式）:** 使用工作区脚本 `sync_sow_to_gdoc.py`（通过 `gws` 复制官方模版 `1qp5KyZs1RYWZwt1I6-EuAmrnqOTU1Ked2uQBkoDrNBw` 并自动填入正文、动态表格及第 2.3 节架构图本地路径占位符）：
             `python3 sync_sow_to_gdoc.py SOW_<ClientName>_GMP_DAF_EN.md --folder-id <Folder_ID> --title "[DAF-POC] SOW - <Project Name>"`
         2.  **中文版:** 使用 `create_google_doc_from_markdown` 创建 `[CN] [DAF-POC] SOW - <Project Name>`。
 
